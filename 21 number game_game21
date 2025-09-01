@@ -1,0 +1,139 @@
+import random
+
+# -------------------------
+# Helper Functions
+# -------------------------
+
+def get_player_choice(player="You"):
+    """Ask a player to choose a number between 1 and 3."""
+    while True:
+        try:
+            choice = int(input(f"{player}, enter your choice (1, 2, or 3): "))
+            if 1 <= choice <= 3:
+                return choice
+            else:
+                print("❌ Invalid choice. Please pick 1, 2, or 3.")
+        except ValueError:
+            print("❌ Please enter a number.")
+
+def computer_choice_random():
+    """Computer makes a random choice between 1 and 3."""
+    choice = random.randint(1, 3)
+    print(f"💻 Computer chose {choice}")
+    return choice
+
+def computer_choice_smart(total):
+    """Smart AI: tries to force the total onto multiples of 4."""
+    choice = (4 - (total % 4)) if total % 4 != 0 else random.randint(1, 3)
+    print(f"🤖 Smart Computer chose {choice}")
+    return choice
+
+# -------------------------
+# Game Modes
+# -------------------------
+
+def play_pvp():
+    """Player vs Player mode."""
+    total = 0
+    current_player = 1
+    print("\n🎮 Player vs Player: 21 Number Game")
+    print("Whoever makes the total reach 21 LOSES.\n")
+
+    while total < 21:
+        print(f"👉 Current total: {total}")
+        choice = get_player_choice(f"Player {current_player}")
+        total += choice
+
+        if total >= 21:
+            print(f"\n💥 Current total: {total}")
+            print(f"😢 Player {current_player} LOSES!")
+            print(f"🎉 Player {3 - current_player} WINS!\n")
+            break
+        else:
+            current_player = 3 - current_player  # Switch players
+
+def play_pvc_random():
+    """Player vs Computer (Random Bot)."""
+    total = 0
+    print("\n🎮 Player vs Computer (Random Bot)")
+    print("Whoever makes the total reach 21 LOSES.\n")
+
+    while total < 21:
+        print(f"👉 Current total: {total}")
+
+        # Player's turn
+        choice = get_player_choice("You")
+        total += choice
+        if total >= 21:
+            print(f"\n💥 Current total: {total}")
+            print("😢 You lose! Computer wins!\n")
+            break
+
+        print(f"👉 Current total: {total}")
+
+        # Computer's turn
+        choice = computer_choice_random()
+        total += choice
+        if total >= 21:
+            print(f"\n💥 Current total: {total}")
+            print("🎉 You win! Computer loses!\n")
+            break
+
+def play_pvc_smart():
+    """Player vs Computer (Smart AI)."""
+    total = 0
+    print("\n🎮 Player vs Computer (Smart AI)")
+    print("Whoever makes the total reach 21 LOSES.\n")
+
+    while total < 21:
+        print(f"👉 Current total: {total}")
+
+        # Player's turn
+        choice = get_player_choice("You")
+        total += choice
+        if total >= 21:
+            print(f"\n💥 Current total: {total}")
+            print("😢 You lose! Smart Computer wins!\n")
+            break
+
+        print(f"👉 Current total: {total}")
+
+        # Smart computer's turn
+        choice = computer_choice_smart(total)
+        total += choice
+        if total >= 21:
+            print(f"\n💥 Current total: {total}")
+            print("🎉 You win! Smart Computer loses!\n")
+            break
+
+# -------------------------
+# Main Menu
+# -------------------------
+
+def main():
+    """Main menu to choose game mode."""
+    while True:
+        print("\n=============================")
+        print(" 🎮 Welcome to the 21 Number Game")
+        print("=============================")
+        print("1. Player vs Player")
+        print("2. Player vs Computer (Random)")
+        print("3. Player vs Computer (Smart AI)")
+        print("4. Quit")
+
+        choice = input("👉 Choose a mode (1-4): ").strip()
+
+        if choice == "1":
+            play_pvp()
+        elif choice == "2":
+            play_pvc_random()
+        elif choice == "3":
+            play_pvc_smart()
+        elif choice == "4":
+            print("👋 Thanks for playing! Goodbye!")
+            break
+        else:
+            print("❌ Invalid choice. Please select 1–4.")
+
+if __name__ == "__main__":
+    main()
